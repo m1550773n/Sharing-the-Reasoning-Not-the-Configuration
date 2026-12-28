@@ -4,15 +4,15 @@
 
 ## Part A: Header
 
-|Field|Value|
-|---|---|
-|Scenario ID and date|`TELERIK-RCE-01`, 2026-11-27 (revised 2026-12-27)|
-|Author(s)|⟨author⟩|
-|Modeled actor and sector|An unattributed advanced persistent threat (APT) actor. Target: an unnamed U.S. federal civilian executive branch (FCEB) agency.|
-|Scenario mode|incident-based|
-|Pinned ATT&CK version|Enterprise v19.2|
-|Template version|v1.0|
-|Releasability|TLP:CLEAR; names no addresses, credentials, or hostnames.|
+| Field                    | Value                                                                                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Scenario ID and date     | `TELERIK-RCE-01`, 2026-11-27 (revised 2026-12-27)                                                                                |
+| Author(s)                | ⟨author⟩                                                                                                                         |
+| Modeled actor and sector | An unattributed advanced persistent threat (APT) actor. Target: an unnamed U.S. federal civilian executive branch (FCEB) agency. |
+| Scenario mode            | incident-based                                                                                                                   |
+| Pinned ATT&CK version    | Enterprise v19.2                                                                                                                 |
+| Template version         | v1.0                                                                                                                             |
+| Releasability            | TLP:CLEAR; names no addresses, credentials, or hostnames.                                                                        |
 
 ---
 
@@ -42,7 +42,7 @@
 
 |ID|Tactic|Technique|Procedure|Preconditions|Postconditions|Justification|Source|Tag|
 |---|---|---|---|---|---|---|---|---|
-|S1|Reconnaissance|Active Scanning: Vulnerability Scanning ([T1595.002](https://attack.mitre.org/versions/v19/techniques/T1595/002/))|Active scanning for vulnerable devices and ports.|Start; E1|Candidate vulnerable server identified|Src1 reports scanning that correlates with the exploitation.|Src1|Observed|
+|S1|Reconnaissance|Active Scanning: Vulnerability Scanning ([T1595.002](https://attack.mitre.org/versions/v19/techniques/T1595/002/))|Active scanning for vulnerable devices and ports.|E1|Candidate vulnerable server identified|Src1 reports scanning that correlates with the exploitation.|Src1|Observed|
 |S2|Initial Access|Exploit Public-Facing Application ([T1190](https://attack.mitre.org/versions/v19/techniques/T1190/))|Exploit [CVE-2019-18935](https://nvd.nist.gov/vuln/detail/CVE-2019-18935), a .NET deserialization flaw in Telerik UI, on the IIS server.|S1; E1-E3|DLL files can be uploaded to and executed on the server|Src1 states that the threat actor exploited this flaw in the agency's Telerik UI to upload DLL files and execute them.|Src1|Observed|
 |S3|Command and Control|Ingress Tool Transfer ([T1105](https://attack.mitre.org/versions/v19/techniques/T1105/))|Upload a malicious DLL to `C:\Windows\Temp\`.|S2; E4|Malicious DLL staged on disk|Src1 reports that the threat actor uploaded malicious DLL files to that directory.|Src1|Observed|
 |S4|Stealth|Masquerading: Match Legitimate Resource Name or Location ([T1036.005](https://attack.mitre.org/versions/v19/techniques/T1036/005/))|The S3 upload is performed by the legitimate `w3wp.exe` (IIS worker) process, so the write blends with normal IIS activity.|S3; E4|Malicious DLL written under the legitimate process|Src1 maps this write to the technique but not to this actor specifically, so the step is inferred.|Src1|Inferred|

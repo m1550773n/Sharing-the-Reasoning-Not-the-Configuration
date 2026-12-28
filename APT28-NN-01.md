@@ -4,15 +4,15 @@
 
 ## Part A: Header
 
-|Field|Value|
-|---|---|
-|Scenario ID and date|`APT28-NN-01`, 2026-12-02 (revised 2026-12-27)|
-|Author(s)|⟨author⟩|
-|Modeled actor and sector|APT28 ([G0007](https://attack.mitre.org/versions/v19/groups/G0007/)), tracked by Src1 as GruesomeLarch. Target: organization A (sector not stated in Src1).|
-|Scenario mode|incident-based|
-|Pinned ATT&CK version|Enterprise v19.2|
-|Template version|v1.0|
-|Releasability|TLP:CLEAR; names no addresses, credentials, or hostnames.|
+| Field                    | Value                                                                                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scenario ID and date     | `APT28-NN-01`, 2026-12-02 (revised 2026-12-27)                                                                                                              |
+| Author(s)                | ⟨author⟩                                                                                                                                                    |
+| Modeled actor and sector | APT28 ([G0007](https://attack.mitre.org/versions/v19/groups/G0007/)), tracked by Src1 as GruesomeLarch. Target: organization A (sector not stated in Src1). |
+| Scenario mode            | incident-based                                                                                                                                              |
+| Pinned ATT&CK version    | Enterprise v19.2                                                                                                                                            |
+| Template version         | v1.0                                                                                                                                                        |
+| Releasability            | TLP:CLEAR; names no addresses, credentials, or hostnames.                                                                                                   |
 
 ---
 
@@ -44,7 +44,7 @@
 
 |ID|Tactic|Technique|Procedure|Preconditions|Postconditions|Justification|Source|Tag|
 |---|---|---|---|---|---|---|---|---|
-|S1|Lateral Movement|Remote Services: Remote Desktop Protocol ([T1021.001](https://attack.mitre.org/versions/v19/techniques/T1021/001/))|RDP from the agent's foothold in B to host E1.|Start; E1|Interactive control of E1|Src1 reports RDP to this host from another system inside B.|Src1|Observed|
+|S1|Lateral Movement|Remote Services: Remote Desktop Protocol ([T1021.001](https://attack.mitre.org/versions/v19/techniques/T1021/001/))|RDP from the agent's foothold in B to host E1.|E1|Interactive control of E1|Src1 reports RDP to this host from another system inside B.|Src1|Observed|
 |S2|Discovery|System Network Configuration Discovery: Wi-Fi Discovery ([T1016.002](https://attack.mitre.org/versions/v19/techniques/T1016/002/))|A PowerShell script lists the wireless networks in range of E1's adapter.|S1; E1-E4|A's enterprise SSID identified|Src1 describes the script.|Src1|Observed|
 |S3|Initial Access|Wi-Fi Networks ([T1669](https://attack.mitre.org/versions/v19/techniques/T1669/))|Authenticate to A's enterprise Wi-Fi from E1 with the held A credentials.|S2; E1-E7|Authenticated link from E1 into A; O1 reached (C1)|Src1 states the connection to A's enterprise Wi-Fi with the compromised credentials.|Src1|Observed|
 |S4|Lateral Movement|Remote Services: Remote Desktop Protocol ([T1021.001](https://attack.mitre.org/versions/v19/techniques/T1021/001/))|RDP over the Wi-Fi link from S3 to an organization A server (E8) with the unprivileged account.|S3; E5, E7, E8|Unprivileged logon session on E8|Src1 reports an RDP logon with an unprivileged account to a server in A.|Src1|Observed|

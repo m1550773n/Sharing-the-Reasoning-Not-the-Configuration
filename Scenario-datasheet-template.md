@@ -44,7 +44,7 @@ Complete Parts A to F with the six-stage procedure in Sec. III of the paper.
 
 |ID|Tactic|Technique|Procedure|Preconditions|Postconditions|Justification|Source|Tag|
 |---|---|---|---|---|---|---|---|---|
-|S1|⟨tactic⟩|⟨technique⟩ (⟨ID⟩)|⟨procedure⟩|⟨Start or steps⟩; ⟨elements⟩|⟨result, with any C or O reached⟩|⟨justification⟩|⟨Src1 or -⟩|⟨Observed, Inferred, or Assumed⟩|
+|S1|⟨tactic⟩|⟨technique⟩ (⟨ID⟩)|⟨procedure⟩|⟨steps⟩; ⟨elements⟩|⟨result, with any C or O reached⟩|⟨justification⟩|⟨Src1 or -⟩|⟨Observed, Inferred, or Assumed⟩|
 
 ---
 
